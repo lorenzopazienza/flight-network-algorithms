@@ -1,52 +1,53 @@
-# Flight Data Analysis and Network Optimization
+# Flight Network Algorithms
 
-This project explores large-scale flight transportation data through a combination of statistical analysis, algorithmic optimization, and network science techniques. The objective is to extract meaningful insights from airline operations, evaluate computational performance across different algorithms, and model airport connectivity as a complex transportation network.
+Group project for the Algorithms course (BSc in Management and Artificial Intelligence, Luiss Guido Carli, academic year 2024/2025), by Group AA:
 
-The project integrates data processing, graph theory, and algorithm analysis to study flight patterns, airport interactions, carrier performance, and network structures. Multiple datasets containing airport and flight information are parsed and analyzed to construct a comprehensive representation of air transportation systems.
+- Yara Messina
+- Silvia Monteleone
+- Riccardo Palleschi
+- Lorenzo Pazienza
 
-A significant component of the project focuses on algorithmic efficiency. Various sorting and data access algorithms are implemented and benchmarked across datasets of different sizes to evaluate runtime performance and computational scalability. Experimental results are used to compare algorithmic behavior under realistic data workloads.
+The project applies sorting, search, tree, and graph algorithms to three flight datasets of increasing size and compares their running times. The final presentation is in [`slides/Group_AA_Final_Submission.pdf`](slides/Group_AA_Final_Submission.pdf).
 
-In addition to classical data analysis, airports and flight routes are modeled as a graph, enabling the application of network analysis techniques to investigate connectivity, centrality, route structures, and transportation efficiency. Visualizations are generated to support the interpretation of network dynamics and operational patterns.
+## What the project does
 
-## Main Topics
+**Task 1: data and sorting**
+- Loads the flight records line by line into dictionaries keyed by a unique ID, for constant-time lookups later.
+- Plots every airport on an interactive 3D globe with its departures, arrivals, average delays, and most frequent carrier.
+- Races insertion sort, quick sort, and bubble sort on the small, medium, and large datasets. Insertion sort runs in linear time on the large dataset because it is already sorted.
 
-- Flight data analytics
-- Transportation network analysis
-- Graph theory and network modeling
-- Airport connectivity analysis
-- Algorithm benchmarking
-- Sorting algorithm comparison
-- Runtime and scalability evaluation
-- Data structures and optimized data access
-- Data visualization
-- Python programming
+**Task 2: search and trees**
+- Times linear search, binary search, dictionary lookup, and a binary search tree (BST) lookup on 100,000 flight records.
+- Builds a BST and an AVL tree from the same unsorted records and compares their node-depth distributions.
+- Ranks carriers by number of flights, average departure and arrival delay, and total distance, in an interactive bar chart.
 
-## Technologies
+**Task 3: network and graphs**
+- Builds the airport network with NetworkX: each airport is a node and each route an edge, with edge width for flight volume and edge color for average delay.
+- Compares breadth-first and depth-first traversal on a small part of the network.
 
-- Python
-- Network Analysis
-- Graph Algorithms
-- Data Structures
-- Performance Benchmarking
-- Statistical Analysis
-- Data Visualization
+## Repository contents
 
-## Repository Contents
+```text
+notebook.py                          all three tasks (exported from the group's Colab notebook)
+Data.zip                             the three flight datasets and the airport code table
+slides/Group_AA_Final_Submission.pdf final presentation
+```
 
-- `notebook.py` – Main implementation containing data processing, analytics, algorithm benchmarking, and network analysis workflows
-- `Project Work` – Project report and documentation
-- `Data.zip` – Flight and airport datasets used for analysis
+## Data
 
-## Key Outcomes
+`Data.zip` contains the course datasets: `flights_small.txt`, `flights_medium.txt`, and `flights_large.txt` (synthetic flight records), and `airport_codes.txt`.
 
-- Construction of airport transportation networks
-- Comparative evaluation of algorithm performance
-- Analysis of airline and airport operational patterns
-- Investigation of connectivity and route structures
-- Scalable processing of large flight datasets
+The 3D globe also uses airport coordinates from two public sources, which are not included here. To run that part, download them into `data/` with these file names:
 
-## Author
+- `airports.dat.txt`, from [OpenFlights](https://openflights.org/data.php)
+- `airports-code@public.csv`, from [Opendatasoft](https://data.opendatasoft.com/explore/dataset/airports-code%40public/table/)
 
-**Lorenzo Pazienza**
-BSc in Management and Artificial Intelligence  
-LUISS Guido Carli University
+## Running it
+
+```bash
+unzip Data.zip                       # creates data/
+pip install plotly networkx
+python notebook.py
+```
+
+The code was written as a Colab notebook, so it is easiest to run cell by cell in Jupyter or Colab. Building the BST on `flights_large.txt` is slow because the tree is unbalanced, so the BST experiments use `flights_medium.txt`.
