@@ -31,6 +31,7 @@ The project applies sorting, search, tree, and graph algorithms to three flight 
 notebook.py                          all three tasks (exported from the group's Colab notebook)
 Data.zip                             the three flight datasets and the airport code table
 slides/Group_AA_Final_Submission.pdf final presentation
+LICENSE                              MIT License
 ```
 
 ## Data
@@ -51,3 +52,7 @@ python notebook.py
 ```
 
 The code was written as a Colab notebook, so it is easiest to run cell by cell in Jupyter or Colab. Building the BST on `flights_large.txt` is slow because the tree is unbalanced, so the BST experiments use `flights_medium.txt`.
+
+## License
+
+MIT License, see [`LICENSE`](LICENSE). The course datasets in `Data.zip` are not covered by this license.
